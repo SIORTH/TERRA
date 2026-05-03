@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Analisa Struktur - Rumah Jaga & Shelter Jembatan Timbang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LAPORAN ANALISA STRUKTUR</h1>
+            <h2>RUMAH JAGA/POS OPERATOR & SHELTER JEMBATAN TIMBANG</h2>
+            <p class="subtitle">Dokumen Referensi: ANALISA STRUKTUR RUMAH & SHELTER - SUSINTO.pdf</p>
+        </header>
+
+        <main>
+            <section id="input-section">
+                <h3>📝 Input Data Perencanaan</h3>
+                <form id="calculation-form">
+                    <div class="form-group">
+                        <label for="owner">Nama Pemilik:</label>
+                        <input type="text" id="owner" value="SUSINTO" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Tahun Perencanaan:</label>
+                        <input type="number" id="year" value="2026" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="fc">Kuat Tekan Beton fc' (MPa):</label>
+                        <input type="number" id="fc" value="20" step="0.1" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="fy-lentur">Tegangan Leleh Baja Lentur fy (MPa):</label>
+                        <input type="number" id="fy-lentur" value="420" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="fy-geser">Tegangan Leleh Baja Geser fy (MPa):</label>
+                        <input type="number" id="fy-geser" value="280" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="lx">Panjang Bentang X (m):</label>
+                        <input type="number" id="lx" value="3.00" step="0.01" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="ly">Panjang Bentang Y (m):</label>
+                        <input type="number" id="ly" value="3.00" step="0.01" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="h-plat">Tebal Pelat h (mm):</label>
+                        <input type="number" id="h-plat" value="100" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="qd">Beban Mati QD (kN/m²):</label>
+                        <input type="number" id="qd" value="4.20" step="0.01" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="ql">Beban Hidup QL (kN/m²):</label>
+                        <input type="number" id="ql" value="1.00" step="0.01" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="kayu-class">Kelas Kuat Kayu:</label>
+                        <select id="kayu-class" class="input-field">
+                            <option value="I" selected>Kelas I (Kayu Keras)</option>
+                            <option value="II">Kelas II</option>
+                            <option value="III">Kelas III</option>
+                        </select>
+                    </div>
+                    <button type="button" id="generate-btn">Generate Laporan Lengkap</button>
+                </form>
+            </section>
+
+            <section id="report-section">
+                <h3>📄 Laporan Hasil Analisa</h3>
+                <div id="report-output">
+                    <p class="placeholder-text">Silakan masukkan data perencanaan dan klik tombol "Generate Laporan Lengkap" untuk menghasilkan laporan analisa struktur.</p>
+                </div>
+                <button type="button" id="print-btn" class="print-btn" style="display:none;">🖨️ Cetak / Simpan PDF</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>CV. INSEL MULTI ENGINEERING | Tembilahan, April 2026</p>
+            <p>Penanggung Jawab Teknis: BAMBANG RINALDO, ST</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
