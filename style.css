@@ -1,0 +1,337 @@
+:root {
+    --input-color: #c0392b;       /* Merah untuk input */
+    --result-color: #000000;      /* Hitam untuk hasil */
+    --safe-color: #27ae60;        /* Hijau untuk aman */
+    --unsafe-color: #e74c3c;      /* Merah untuk tidak aman */
+    --primary: #2c3e50;
+    --secondary: #34495e;
+    --light-bg: #ecf0f1;
+    --border: #bdc3c7;
+    --accent: #3498db;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 20px;
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: var(--secondary);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 14px;
+    font-style: italic;
+}
+
+h3 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--border);
+}
+
+h4 {
+    color: var(--secondary);
+    font-size: 16px;
+    margin: 20px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+h5 {
+    color: var(--secondary);
+    font-size: 14px;
+    margin: 15px 0 8px 0;
+    font-weight: 600;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+}
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.input-field:focus {
+    border-color: var(--input-color);
+    outline: none;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+select.input-field {
+    cursor: pointer;
+}
+
+button {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.print-btn {
+    background: linear-gradient(135deg, var(--accent), #2980b9);
+    margin-top: 15px;
+}
+
+#report-output {
+    background-color: var(--light-bg);
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 5px solid var(--primary);
+    min-height: 300px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.placeholder-text {
+    color: #7f8c8d;
+    font-style: italic;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Kelas untuk format warna */
+.input-val {
+    color: var(--input-color);
+    font-weight: 700;
+    background: rgba(192, 57, 43, 0.05);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.result-val {
+    color: var(--result-color);
+    font-weight: 700;
+}
+
+.status-safe {
+    color: var(--safe-color);
+    font-weight: 700;
+    background: rgba(39, 174, 96, 0.1);
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.status-unsafe {
+    color: var(--unsafe-color);
+    font-weight: 700;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e8f4f8;
+}
+
+.report-section-title {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 10px 15px;
+    margin: 20px -25px 15px -25px;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.data-item {
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.data-label {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 3px;
+}
+
+.data-value {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    .container {
+        box-shadow: none;
+        padding: 20px;
+    }
+    
+    #input-section {
+        display: none;
+    }
+    
+    main {
+        grid-template-columns: 1fr;
+    }
+    
+    #report-section {
+        width: 100%;
+    }
+    
+    #report-output {
+        max-height: none;
+        overflow: visible;
+        border: none;
+    }
+    
+    .print-btn {
+        display: none !important;
+    }
+    
+    button {
+        display: none;
+    }
+}
+
+/* Scrollbar styling */
+#report-output::-webkit-scrollbar {
+    width: 8px;
+}
+
+#report-output::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+#report-output::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+#report-output::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
